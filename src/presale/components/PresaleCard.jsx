@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Wallet, ArrowDownUp, ShieldCheck, Clock3, Network, Coins } from 'lucide-react'
+import { CiperaCoinIcon } from './HeroSection'
 
 function UsdtIcon({ className = 'h-7 w-7 sm:h-8 sm:w-8' }) {
   return (
@@ -48,7 +49,10 @@ export default function PresaleCard({ onConnect, connected }) {
       <div className="flex flex-col gap-5 border-b border-blue-100 bg-gradient-to-r from-[#0c0c0c] via-black to-[#0c0c0c] px-4 py-5 sm:px-8 sm:py-6 md:flex-row md:items-center md:justify-between">
         <div>
           <span className="inline-flex rounded-full bg-blue-700 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">Presale is live</span>
-          <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Buy CIPERA Tokens</h2>
+          <div className="mt-3 flex items-center gap-3">
+            <CiperaCoinIcon className="h-12 w-12 shrink-0 drop-shadow-[0_8px_18px_rgba(88,127,255,0.35)] sm:h-14 sm:w-14" />
+            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Buy CIPERA Tokens</h2>
+          </div>
           <p className="mt-2 max-w-xl text-sm leading-6 text-slate-600 sm:text-base">Connect your wallet, choose your payment currency and calculate your CIP allocation before purchasing.</p>
         </div>
         <div className="grid grid-cols-2 gap-2.5 sm:flex sm:gap-4">

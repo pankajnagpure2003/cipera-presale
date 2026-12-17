@@ -1,3 +1,47 @@
+import { useId } from 'react'
+
+export function CiperaCoinIcon({ className = 'h-20 w-20' }) {
+  const id = useId().replace(/:/g, '')
+  const rimId = `coin-rim-${id}`
+  const faceId = `coin-face-${id}`
+  const bevelId = `coin-bevel-${id}`
+
+  return (
+    <svg viewBox="0 0 140 140" className={className} aria-hidden="true">
+      <defs>
+        <linearGradient id={rimId} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#1e40af" />
+          <stop offset="50%" stopColor="#3b82f6" />
+          <stop offset="100%" stopColor="#0d318a" />
+        </linearGradient>
+        <radialGradient id={faceId} cx="35%" cy="30%" r="72%">
+          <stop offset="0%" stopColor="#5ea3ff" />
+          <stop offset="48%" stopColor="#1d6ff2" />
+          <stop offset="100%" stopColor="#0e45b5" />
+        </radialGradient>
+        <linearGradient id={bevelId} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#bfdbfe" stopOpacity="0.9" />
+          <stop offset="100%" stopColor="#1d4ed8" stopOpacity="0.3" />
+        </linearGradient>
+      </defs>
+      <g transform="rotate(-14 70 70)">
+        <ellipse cx="64" cy="72" rx="45" ry="50" fill={`url(#${rimId})`} />
+        <ellipse cx="72" cy="70" rx="45" ry="50" fill={`url(#${faceId})`} stroke={`url(#${bevelId})`} strokeWidth="2.5" />
+        <ellipse cx="72" cy="70" rx="38" ry="43" fill="none" stroke="rgba(255,255,255,0.28)" strokeWidth="1.5" />
+        <g transform="translate(72 70) scale(0.84 0.94) rotate(18) translate(-50 -50)">
+          <path
+            d="M44.5 16.5 H54.5 V26.8 C60.5 28.2 65.5 31.6 69.2 36.2 L51.5 50 L69.2 63.8 C65.5 68.4 60.5 71.8 54.5 73.2 V83.5 H44.5 V73.2 C33.2 70.9 25 61.3 25 50 C25 38.7 33.2 29.1 44.5 26.8 Z"
+            fill="none"
+            stroke="#ffffff"
+            strokeWidth="6.4"
+            strokeLinejoin="round"
+          />
+        </g>
+      </g>
+    </svg>
+  )
+}
+
 export function FloatingHeroCoins() {
   return (
     <>
@@ -5,41 +49,7 @@ export function FloatingHeroCoins() {
       <div className="pointer-events-none absolute left-2 top-3 z-10 select-none sm:left-5 sm:top-6 lg:left-[1.5%] lg:top-[28%] xl:left-[6%]" aria-hidden="true">
         <div className="animate-float-slow relative">
           <div className="absolute left-1/2 top-full hidden h-24 w-px -translate-x-1/2 bg-gradient-to-b from-blue-300/60 to-transparent lg:block" />
-          <svg
-            viewBox="0 0 140 140"
-            className="h-11 w-11 opacity-85 drop-shadow-[0_12px_20px_rgba(23,105,232,0.28)] sm:h-14 sm:w-14 lg:h-20 lg:w-20 lg:opacity-100 lg:drop-shadow-[0_18px_28px_rgba(23,105,232,0.34)] xl:h-24 xl:w-24"
-          >
-            <defs>
-              <linearGradient id="coin-left-rim" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#1e40af" />
-                <stop offset="50%" stopColor="#3b82f6" />
-                <stop offset="100%" stopColor="#0d318a" />
-              </linearGradient>
-              <radialGradient id="coin-left-face" cx="35%" cy="30%" r="72%">
-                <stop offset="0%" stopColor="#5ea3ff" />
-                <stop offset="48%" stopColor="#1d6ff2" />
-                <stop offset="100%" stopColor="#0e45b5" />
-              </radialGradient>
-              <linearGradient id="coin-left-bevel" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#bfdbfe" stopOpacity="0.9" />
-                <stop offset="100%" stopColor="#1d4ed8" stopOpacity="0.3" />
-              </linearGradient>
-            </defs>
-            <g transform="rotate(-14 70 70)">
-              <ellipse cx="64" cy="72" rx="45" ry="50" fill="url(#coin-left-rim)" />
-              <ellipse cx="72" cy="70" rx="45" ry="50" fill="url(#coin-left-face)" stroke="url(#coin-left-bevel)" strokeWidth="2.5" />
-              <ellipse cx="72" cy="70" rx="38" ry="43" fill="none" stroke="rgba(255,255,255,0.28)" strokeWidth="1.5" />
-              <g transform="translate(72 70) scale(0.84 0.94) rotate(18) translate(-50 -50)">
-                <path
-                  d="M44.5 16.5 H54.5 V26.8 C60.5 28.2 65.5 31.6 69.2 36.2 L51.5 50 L69.2 63.8 C65.5 68.4 60.5 71.8 54.5 73.2 V83.5 H44.5 V73.2 C33.2 70.9 25 61.3 25 50 C25 38.7 33.2 29.1 44.5 26.8 Z"
-                  fill="none"
-                  stroke="#ffffff"
-                  strokeWidth="6.4"
-                  strokeLinejoin="round"
-                />
-              </g>
-            </g>
-          </svg>
+          <CiperaCoinIcon className="h-11 w-11 opacity-85 drop-shadow-[0_12px_20px_rgba(23,105,232,0.28)] sm:h-14 sm:w-14 lg:h-20 lg:w-20 lg:opacity-100 lg:drop-shadow-[0_18px_28px_rgba(23,105,232,0.34)] xl:h-24 xl:w-24" />
         </div>
       </div>
 
