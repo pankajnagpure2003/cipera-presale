@@ -1,10 +1,38 @@
 import { useMemo, useState } from 'react'
 import { Wallet, ArrowDownUp, ShieldCheck, Clock3, Network, Coins } from 'lucide-react'
 
+function UsdtIcon({ className = 'h-7 w-7 sm:h-8 sm:w-8' }) {
+  return (
+    <svg viewBox="0 0 32 32" className={`shrink-0 ${className}`} aria-hidden="true">
+      <circle cx="16" cy="16" r="16" fill="#26A17B" />
+      <path
+        fill="#FFFFFF"
+        d="M17.922 17.383v-.002c-.11.008-.677.042-1.942.042-1.01 0-1.721-.03-1.971-.042v.003c-3.888-.171-6.79-.848-6.79-1.658 0-.809 2.902-1.486 6.79-1.66v2.644c.254.018.982.061 1.988.061 1.207 0 1.812-.05 1.925-.06v-2.643c3.88.173 6.775.85 6.775 1.658 0 .81-2.895 1.485-6.775 1.657m0-3.59v-2.366h5.414V7.819H8.595v3.608h5.414v2.365c-4.4.202-7.709 1.074-7.709 2.118 0 1.044 3.309 1.915 7.709 2.118v7.582h3.913v-7.584c4.393-.202 7.694-1.073 7.694-2.116 0-1.043-3.301-1.914-7.694-2.117"
+      />
+    </svg>
+  )
+}
+
+function UsdcIcon({ className = 'h-7 w-7 sm:h-8 sm:w-8' }) {
+  return (
+    <svg viewBox="0 0 32 32" className={`shrink-0 ${className}`} aria-hidden="true">
+      <circle cx="16" cy="16" r="16" fill="#2775CA" />
+      <g fill="none" stroke="#FFFFFF" strokeWidth="1.9" strokeLinecap="round">
+        <path d="M12.2 6.8A9.8 9.8 0 0 0 12.2 25.2" />
+        <path d="M19.8 6.8A9.8 9.8 0 0 1 19.8 25.2" />
+      </g>
+      <path
+        fill="#FFFFFF"
+        d="M16.9 21.8v1.7h-1.8v-1.6c-2-.3-3.2-1.4-3.4-3.1l1.8-.3c.2 1.1.9 1.7 2.2 1.7 1.2 0 1.9-.5 1.9-1.4 0-.8-.5-1.2-1.9-1.5l-1.1-.3c-1.8-.4-2.8-1.3-2.8-2.9 0-1.5 1.1-2.7 3.1-3V8.5h1.8v1.6c1.7.3 2.8 1.2 3.1 2.7l-1.8.4c-.2-.9-.9-1.5-1.9-1.5-1.1 0-1.7.5-1.7 1.3 0 .8.6 1.1 1.8 1.4l1.1.3c2 .5 3 1.4 3 3 0 1.7-1.2 2.9-3.3 3.1Z"
+      />
+    </svg>
+  )
+}
+
 const PRICE = 0.10
 const PAYMENT_TOKENS = [
-  { symbol: 'USDT', iconClass: 'bg-[#26a17b]' },
-  { symbol: 'USDC', iconClass: 'bg-[#2775ca]' }
+  { symbol: 'USDT', Icon: UsdtIcon },
+  { symbol: 'USDC', Icon: UsdcIcon }
 ]
 
 export default function PresaleCard({ onConnect, connected }) {
@@ -35,24 +63,18 @@ export default function PresaleCard({ onConnect, connected }) {
             <div>
               <label className="mb-2 block text-sm font-bold text-slate-800">Payment Currency</label>
               <div className="grid grid-cols-1 gap-2.5 min-[380px]:grid-cols-2 sm:gap-3">
-                {PAYMENT_TOKENS.map(token => (
-                  <button key={token.symbol} onClick={() => setCurrency(token.symbol)} className={`rounded-xl border px-3 py-2.5 text-left transition sm:py-3 ${currency === token.symbol ? 'border-blue-600 bg-blue-50 ring-2 ring-blue-100' : 'border-slate-200 hover:border-blue-300'}`}>
-                    <span className="flex items-center gap-2">
-                      <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-white sm:h-8 sm:w-8 ${token.iconClass}`}>
-                        {token.symbol === 'USDT' ? (
-                          <span className="relative block h-5 w-5 text-center text-[17px] font-black leading-5">
-                            T
-                            <span className="absolute left-0 top-[3px] h-[2px] w-5 rounded-full bg-white" />
-                          </span>
-                        ) : (
-                          <span className="grid h-5 w-5 place-items-center rounded-full border-2 border-white text-[13px] font-black leading-none">$</span>
-                        )}
+                {PAYMENT_TOKENS.map(token => {
+                  const TokenIcon = token.Icon
+                  return (
+                    <button key={token.symbol} onClick={() => setCurrency(token.symbol)} className={`rounded-xl border px-3 py-2.5 text-left transition sm:py-3 ${currency === token.symbol ? 'border-blue-600 bg-blue-50 ring-2 ring-blue-100' : 'border-slate-200 hover:border-blue-300'}`}>
+                      <span className="flex items-center gap-2">
+                        <TokenIcon />
+                        <span className="min-w-0 flex-1"><span className="block text-sm font-bold text-slate-900 sm:text-base">{token.symbol}</span></span>
+                        <span className={`h-4 w-4 shrink-0 rounded-full border-2 ${currency === token.symbol ? 'border-blue-600 bg-blue-600 ring-2 ring-white' : 'border-slate-300'}`} />
                       </span>
-                      <span className="min-w-0 flex-1"><span className="block text-sm font-bold text-slate-900 sm:text-base">{token.symbol}</span><span className="block whitespace-nowrap text-[11px] text-slate-500">(BEP-20)</span></span>
-                      <span className={`h-4 w-4 shrink-0 rounded-full border-2 ${currency === token.symbol ? 'border-blue-600 bg-blue-600 ring-2 ring-white' : 'border-slate-300'}`} />
-                    </span>
-                  </button>
-                ))}
+                    </button>
+                  )
+                })}
               </div>
             </div>
             <div>

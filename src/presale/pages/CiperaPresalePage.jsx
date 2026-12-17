@@ -15,7 +15,7 @@ const phases = [
 
 const steps = [
   ['Connect Wallet', 'Connect a compatible Web3 wallet on BNB Smart Chain.', Wallet],
-  ['Choose Payment', 'Select USDT or USDC (BEP-20) for your purchase.', Coins],
+  ['Choose Payment', 'Select USDT or USDC for your purchase.', Coins],
   ['Enter Amount', 'Enter the amount you want to spend in the presale.', ArrowRight],
   ['Confirm Purchase', 'Review the details and confirm in your wallet.', ShieldCheck]
 ]
@@ -129,7 +129,7 @@ function CiperaPresalePage() {
             <div className="space-y-3">
               {[
                 ['What is the initial CIP price?', 'The Phase 1 presale price is $0.10 per CIP token.'],
-                ['Which payment currencies are accepted?', 'USDT and USDC on BNB Smart Chain (BEP-20), using the official configured token contracts.'],
+                ['Which payment currencies are accepted?', 'USDT and USDC on BNB Smart Chain, using the official configured token contracts.'],
                 ['What is the vesting period?', 'The stated vesting period is 120 days. The precise release schedule must be confirmed in the final sale terms.'],
                 ['How does the referral reward work?', 'Eligible direct referrals are assigned a 5% commission under the project’s published referral rules.']
               ].map(([q, a]) => <details key={q} className="group rounded-xl border border-blue-100 bg-white p-4 shadow-sm sm:p-5"><summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold text-slate-800 sm:text-base">{q}<ChevronDown size={18} className="shrink-0 text-blue-600 transition group-open:rotate-180" /></summary><p className="mt-3 pr-2 text-sm leading-6 text-slate-600 sm:pr-6">{a}</p></details>)}
