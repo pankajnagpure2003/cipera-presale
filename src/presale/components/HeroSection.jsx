@@ -2,12 +2,12 @@ export function FloatingHeroCoins() {
   return (
     <>
       {/* Left floating 3D CIPERA coin */}
-      <div className="pointer-events-none absolute left-[1.5%] top-[28%] z-10 hidden select-none lg:block xl:left-[6%]" aria-hidden="true">
+      <div className="pointer-events-none absolute left-2 top-3 z-10 select-none sm:left-5 sm:top-6 lg:left-[1.5%] lg:top-[28%] xl:left-[6%]" aria-hidden="true">
         <div className="animate-float-slow relative">
-          <div className="absolute left-1/2 top-full h-24 w-px -translate-x-1/2 bg-gradient-to-b from-blue-300/60 to-transparent" />
+          <div className="absolute left-1/2 top-full hidden h-24 w-px -translate-x-1/2 bg-gradient-to-b from-blue-300/60 to-transparent lg:block" />
           <svg
             viewBox="0 0 140 140"
-            className="h-20 w-20 drop-shadow-[0_18px_28px_rgba(23,105,232,0.34)] xl:h-24 xl:w-24"
+            className="h-11 w-11 opacity-85 drop-shadow-[0_12px_20px_rgba(23,105,232,0.28)] sm:h-14 sm:w-14 lg:h-20 lg:w-20 lg:opacity-100 lg:drop-shadow-[0_18px_28px_rgba(23,105,232,0.34)] xl:h-24 xl:w-24"
           >
             <defs>
               <linearGradient id="coin-left-rim" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -44,12 +44,12 @@ export function FloatingHeroCoins() {
       </div>
 
       {/* Right floating 3D CIPERA coin */}
-      <div className="pointer-events-none absolute right-[0.5%] top-[18%] z-10 hidden select-none lg:block xl:right-[4%]" aria-hidden="true">
+      <div className="pointer-events-none absolute right-1.5 top-2 z-10 select-none sm:right-4 sm:top-5 lg:right-[0.5%] lg:top-[18%] xl:right-[4%]" aria-hidden="true">
         <div className="animate-float-delayed relative">
           <div className="absolute inset-4 rounded-full bg-blue-400/25 blur-2xl" />
           <svg
             viewBox="0 0 280 280"
-            className="relative h-40 w-40 drop-shadow-[0_26px_38px_rgba(20,90,210,0.38)] xl:h-52 xl:w-52"
+            className="relative h-14 w-14 opacity-90 drop-shadow-[0_14px_22px_rgba(20,90,210,0.30)] sm:h-20 sm:w-20 lg:h-40 lg:w-40 lg:opacity-100 lg:drop-shadow-[0_26px_38px_rgba(20,90,210,0.38)] xl:h-52 xl:w-52"
           >
             <defs>
               <linearGradient id="coin-right-edge" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -155,7 +155,7 @@ export function HeroBottomWave() {
       <svg
         viewBox="0 0 1440 220"
         preserveAspectRatio="none"
-        className="h-32 w-full sm:h-40 lg:h-48"
+        className="h-24 w-full sm:h-36 lg:h-48"
       >
         <defs>
           <linearGradient id="hero-wave-back" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -164,9 +164,9 @@ export function HeroBottomWave() {
             <stop offset="100%" stopColor="#60a5fa" stopOpacity="0.7" />
           </linearGradient>
           <linearGradient id="hero-wave-mid" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#1664e6" />
-            <stop offset="45%" stopColor="#4f95f9" />
-            <stop offset="100%" stopColor="#1969eb" />
+            <stop offset="0%" stopColor="#587fff" />
+            <stop offset="45%" stopColor="#6f91ff" />
+            <stop offset="100%" stopColor="#587fff" />
           </linearGradient>
           <linearGradient id="hero-wave-glow" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stopColor="#ffffff" stopOpacity="0.8" />
@@ -198,7 +198,7 @@ export function HeroBottomWave() {
         {/* Smooth white bottom transition into PresaleCard */}
         <path
           d="M0,184 C300,214 548,188 790,194 C1040,200 1245,214 1440,176 L1440,220 L0,220 Z"
-          fill="#ffffff"
+          fill="#000000"
         />
       </svg>
     </div>

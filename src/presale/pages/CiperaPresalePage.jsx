@@ -33,29 +33,29 @@ function CiperaPresalePage() {
   const nav = [['Home', '#home'], ['About', '#about'], ['Presale', '#buy'], ['FAQ', '#faq']]
 
   return (
-    <div className="min-h-screen overflow-hidden bg-white text-slate-900">
+    <div className="cipera-dark-theme min-h-screen overflow-x-clip bg-black text-white">
       <header className="sticky top-0 z-50 border-b border-black bg-black">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5 sm:px-6 lg:px-8">
-          <a href="#home" className="flex items-center rounded-xl px-1 py-1">
-            <img src="/cipera-logo.webp" alt="CIPERA" className="h-12 w-auto max-w-[210px] object-contain" />
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 sm:px-6 lg:px-8">
+          <a href="#home" className="flex items-center rounded-xl px-1 py-0.5">
+            <img src="/cipera-logo.webp" alt="CIPERA" className="h-10 w-auto max-w-[160px] object-contain sm:h-12 sm:max-w-[210px]" />
           </a>
           <nav className="hidden items-center gap-8 md:flex">
             {nav.map(([label, href]) => <a key={label} href={href} className="text-sm font-semibold text-white transition hover:text-blue-400">{label}</a>)}
           </nav>
-          <button onClick={connectWallet} className="hidden items-center gap-2 rounded-xl bg-blue-700 px-5 py-3 text-sm font-bold text-white shadow-md shadow-blue-700/20 transition hover:bg-blue-800 sm:flex"><Wallet size={17} /> Connect Wallet</button>
+          <button onClick={connectWallet} className="hidden items-center gap-2 rounded-xl bg-blue-700 px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-blue-700/20 transition hover:bg-blue-800 md:flex"><Wallet size={17} /> Connect Wallet</button>
           <button className="rounded-lg p-2 text-white md:hidden" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">{menuOpen ? <X /> : <Menu />}</button>
         </div>
-        {menuOpen && <div className="border-t border-white/20 bg-black px-5 py-3 md:hidden">{nav.map(([label, href]) => <a key={label} href={href} onClick={() => setMenuOpen(false)} className="block rounded-lg px-3 py-2 text-sm font-semibold text-white hover:bg-white/10">{label}</a>)}<button onClick={connectWallet} className="mt-2 w-full rounded-lg bg-blue-700 px-4 py-3 font-bold text-white">Connect Wallet</button></div>}
+        {menuOpen && <div className="border-t border-white/20 bg-black px-5 py-3 md:hidden">{nav.map(([label, href]) => <a key={label} href={href} onClick={() => setMenuOpen(false)} className="block rounded-lg px-3 py-2 text-sm font-semibold text-white hover:bg-white/10">{label}</a>)}<button onClick={() => { setMenuOpen(false); connectWallet() }} className="mt-2 w-full rounded-lg bg-blue-700 px-4 py-3 font-bold text-white">Connect Wallet</button></div>}
       </header>
 
       <main>
-        <section id="home" className="hero-bg relative overflow-hidden px-4 pb-32 pt-12 sm:px-6 sm:pb-40 sm:pt-16 lg:pb-48">
+        <section id="home" className="hero-bg relative overflow-hidden px-4 pb-28 pt-14 sm:px-6 sm:pb-40 sm:pt-16 lg:pb-48">
           <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true"><div className="absolute -left-32 top-24 h-72 w-72 rounded-full bg-blue-200/30 blur-3xl" /><div className="absolute -right-20 top-8 h-80 w-80 rounded-full bg-sky-200/40 blur-3xl" /></div>
           <FloatingHeroCoins />
           <div className="relative z-20 mx-auto max-w-5xl text-center">
-            <span className="inline-flex rounded-full border border-blue-100 bg-blue-100/80 px-4 py-2 text-xs font-extrabold tracking-wide text-blue-800">CIPERA TOKEN PRESALE</span>
-            <h1 className="mx-auto mt-5 max-w-4xl text-4xl font-black tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">Be Part of the <span className="text-blue-700">CIPERA</span> Ecosystem</h1>
-            <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">Participate in the CIPERA Token Presale and secure your CIP tokens through our structured five-phase presale program.</p>
+            <span className="inline-flex rounded-full border border-blue-100 bg-blue-100/80 px-3.5 py-1.5 text-[11px] font-extrabold tracking-wide text-blue-800 sm:px-4 sm:py-2 sm:text-xs">CIPERA TOKEN PRESALE</span>
+            <h1 className="mx-auto mt-5 max-w-4xl text-[1.95rem] font-black leading-[1.12] tracking-tight text-slate-950 min-[380px]:text-4xl sm:text-5xl lg:text-6xl">Be Part of the <span className="text-blue-700">CIPERA</span> Ecosystem</h1>
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-slate-600 sm:text-lg sm:leading-7">Participate in the CIPERA Token Presale and secure your CIP tokens through our structured five-phase presale program.</p>
             <div className="mx-auto mt-4 grid max-w-3xl overflow-hidden rounded-lg border border-blue-100 bg-white shadow-card sm:grid-cols-3">
               <div className="flex items-center gap-2 border-b border-blue-100 p-2.5 text-left sm:border-b-0 sm:border-r">
                 <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-blue-50 text-blue-700"><Layers3 size={19} /></span>
@@ -99,7 +99,7 @@ function CiperaPresalePage() {
           <div className="mx-auto max-w-7xl">
             <SectionTitle eyebrow="Presale allocation" title="CIPERA Presale Phases" description="Five progressive pricing phases with a combined presale allocation of 20 million CIP tokens." />
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-              {phases.map((phase, i) => <div key={phase.name} className={`group rounded-2xl border bg-white p-5 shadow-card transition duration-300 hover:-translate-y-2 hover:border-blue-500 hover:bg-blue-50/60 hover:shadow-xl hover:shadow-blue-200/50 ${i === 0 ? 'border-blue-500 ring-2 ring-blue-100' : 'border-blue-200'}`}>
+              {phases.map((phase, i) => <div key={phase.name} className={`group rounded-2xl border bg-white p-5 shadow-card transition duration-300 hover:-translate-y-2 hover:border-blue-500 hover:bg-blue-50/60 hover:shadow-xl hover:shadow-blue-200/50 ${i === 4 ? 'sm:col-span-2 lg:col-span-1' : ''} ${i === 0 ? 'border-blue-500 ring-2 ring-blue-100' : 'border-blue-200'}`}>
                 <span className="inline-flex rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">{phase.name}</span>
                 <p className="mt-4 text-2xl font-extrabold text-slate-950">{phase.price}<span className="text-sm font-semibold text-slate-500"> / CIP</span></p>
                 <p className="mt-3 flex items-center gap-2 text-sm font-semibold text-slate-700"><Coins size={17} className="text-blue-600 transition group-hover:scale-110" /> {phase.allocation}</p>
@@ -111,19 +111,19 @@ function CiperaPresalePage() {
         </section>
 
         <section id="about" className="px-4 pb-14 sm:px-6">
-          <div className="mx-auto grid max-w-7xl gap-5 md:grid-cols-2">
-            <div className="flex gap-4 rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50 to-white p-6">
-              <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-blue-100 text-blue-700"><CalendarDays size={28} /></div>
-              <div><h3 className="text-lg font-extrabold">120-Day Token Vesting</h3><p className="mt-2 text-sm leading-6 text-slate-600">Presale purchases are subject to a 120-day vesting period. The exact token release schedule will be displayed once confirmed by the project.</p></div>
+          <div className="mx-auto grid max-w-7xl gap-4 sm:gap-5 md:grid-cols-2">
+            <div className="flex gap-3.5 rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50 to-white p-4 sm:gap-4 sm:p-6">
+              <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-blue-100 text-blue-700 sm:h-14 sm:w-14 sm:rounded-2xl"><CalendarDays size={24} /></div>
+              <div><h3 className="text-base font-extrabold sm:text-lg">120-Day Token Vesting</h3><p className="mt-1.5 text-sm leading-6 text-slate-600 sm:mt-2">Presale purchases are subject to a 120-day vesting period. The exact token release schedule will be displayed once confirmed by the project.</p></div>
             </div>
-            <div className="flex gap-4 rounded-2xl border border-blue-100 bg-gradient-to-br from-sky-50 to-white p-6">
-              <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-blue-100 text-blue-700"><Users size={28} /></div>
-              <div><h3 className="text-lg font-extrabold">5% Direct Referral Commission</h3><p className="mt-2 text-sm leading-6 text-slate-600">Share your referral link and earn a 5% commission on eligible direct referral purchases, subject to the final referral terms.</p></div>
+            <div className="flex gap-3.5 rounded-2xl border border-blue-100 bg-gradient-to-br from-sky-50 to-white p-4 sm:gap-4 sm:p-6">
+              <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-blue-100 text-blue-700 sm:h-14 sm:w-14 sm:rounded-2xl"><Users size={24} /></div>
+              <div><h3 className="text-base font-extrabold sm:text-lg">5% Direct Referral Commission</h3><p className="mt-1.5 text-sm leading-6 text-slate-600 sm:mt-2">Share your referral link and earn a 5% commission on eligible direct referral purchases, subject to the final referral terms.</p></div>
             </div>
           </div>
         </section>
 
-        <section id="faq" className="bg-blue-50/60 px-4 py-14 sm:px-6">
+        <section id="faq" className="bg-blue-50/60 px-4 py-12 sm:px-6 sm:py-14">
           <div className="mx-auto max-w-3xl">
             <SectionTitle title="Frequently Asked Questions" description="Quick answers about the CIPERA token presale." />
             <div className="space-y-3">
@@ -132,13 +132,13 @@ function CiperaPresalePage() {
                 ['Which payment currencies are accepted?', 'USDT and USDC on BNB Smart Chain (BEP-20), using the official configured token contracts.'],
                 ['What is the vesting period?', 'The stated vesting period is 120 days. The precise release schedule must be confirmed in the final sale terms.'],
                 ['How does the referral reward work?', 'Eligible direct referrals are assigned a 5% commission under the project’s published referral rules.']
-              ].map(([q, a]) => <details key={q} className="group rounded-xl border border-blue-100 bg-white p-5 shadow-sm"><summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-bold text-slate-800">{q}<ChevronDown size={18} className="shrink-0 text-blue-600 transition group-open:rotate-180" /></summary><p className="mt-3 pr-6 text-sm leading-6 text-slate-600">{a}</p></details>)}
+              ].map(([q, a]) => <details key={q} className="group rounded-xl border border-blue-100 bg-white p-4 shadow-sm sm:p-5"><summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold text-slate-800 sm:text-base">{q}<ChevronDown size={18} className="shrink-0 text-blue-600 transition group-open:rotate-180" /></summary><p className="mt-3 pr-2 text-sm leading-6 text-slate-600 sm:pr-6">{a}</p></details>)}
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="bg-[#0b1c3d] px-4 py-10 text-white sm:px-6">
+      <footer className="bg-black px-4 py-10 text-white sm:px-6">
         <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-[1.4fr_1fr_1fr]">
           <div><img src="/cipera-logo.webp" alt="CIPERA" className="h-11 w-auto max-w-[190px] object-contain" /><p className="mt-4 max-w-sm text-sm leading-6 text-blue-100/80">CIPERA presale information, token phase details and participation guidance.</p></div>
           <div><h4 className="font-bold">Quick Links</h4><div className="mt-3 grid grid-cols-2 gap-2 text-sm text-blue-100/80"><a href="#home" className="hover:text-white">Home</a><a href="#about" className="hover:text-white">About</a><a href="#buy" className="hover:text-white">Presale</a><a href="#faq" className="hover:text-white">FAQ</a></div></div>
