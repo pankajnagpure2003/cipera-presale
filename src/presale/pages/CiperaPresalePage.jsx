@@ -35,9 +35,9 @@ function CiperaPresalePage() {
   return (
     <div className="min-h-screen overflow-hidden bg-white text-slate-900">
       <header className="sticky top-0 z-50 border-b border-black bg-black">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5 sm:px-6 lg:px-8">
           <a href="#home" className="flex items-center rounded-xl px-1 py-1">
-            <img src="/cipera-logo.webp" alt="CIPERA" className="h-10 w-auto max-w-[190px] object-contain" />
+            <img src="/cipera-logo.webp" alt="CIPERA" className="h-12 w-auto max-w-[210px] object-contain" />
           </a>
           <nav className="hidden items-center gap-8 md:flex">
             {nav.map(([label, href]) => <a key={label} href={href} className="text-sm font-semibold text-white transition hover:text-blue-400">{label}</a>)}
