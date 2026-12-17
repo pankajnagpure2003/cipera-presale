@@ -21,7 +21,7 @@ export default function PresaleProgress() {
           </div>
           <div className="rounded-xl border border-slate-200 bg-white p-3 sm:p-4">
             <p className="text-xs font-semibold text-slate-500">Target</p>
-            <p className="mt-1 text-base font-extrabold text-slate-900 sm:text-lg">20.00M CIP</p>
+            <p className="mt-1 text-base font-extrabold text-slate-900 sm:text-lg">3,000,000 CIP</p>
           </div>
           <div className="rounded-xl border border-slate-200 bg-white p-3 sm:p-4">
             <p className="text-xs font-semibold text-slate-500">CIP Price</p>
