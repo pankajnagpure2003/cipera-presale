@@ -223,7 +223,7 @@ export default function HeroSection({ onConnect, connected }) {
       <div className="relative z-20 mx-auto max-w-7xl">
         <div className="grid items-start gap-12 sm:gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-12">
           {/* Left Side: Badge, Display Headline, 3 Stat Cards */}
-          <div className="text-center lg:text-left">
+          <div className="min-w-0 text-center lg:text-left">
             {/* Pill Badge */}
             <div className="mobile-heading-reveal inline-flex items-center gap-2 rounded-full border border-[#38bdf8]/45 bg-[#07183c]/85 px-3.5 py-1 shadow-[0_0_20px_rgba(56,189,248,0.2)] sm:px-4 sm:py-1.5">
               <span className="h-2 w-2 rounded-full bg-[#38bdf8] shadow-[0_0_10px_#38bdf8]" />
@@ -245,8 +245,8 @@ export default function HeroSection({ onConnect, connected }) {
                       className="pointer-events-none absolute right-1.5 top-1.5 flex h-2 w-2 items-center justify-center sm:right-2.5 sm:top-2 sm:h-2.5 sm:w-2.5"
                       aria-hidden="true"
                     >
-                      <span className="absolute inline-flex h-[180%] w-[180%] animate-ping rounded-full bg-emerald-400 opacity-80" />
-                      <span className="live-dot-core relative inline-flex h-full w-full rounded-full bg-emerald-400" />
+                      <span className="absolute inline-flex h-[180%] w-[180%] animate-ping rounded-full bg-red-500 opacity-85" />
+                      <span className="live-dot-core relative inline-flex h-full w-full rounded-full bg-red-500" />
                     </span>
                   </span>
                 </span>
@@ -277,8 +277,19 @@ export default function HeroSection({ onConnect, connected }) {
             </div>
           </div>
 
+          <div className="pointer-events-none absolute left-1/2 top-[120px] z-10 -translate-x-1/2 sm:hidden" aria-hidden="true">
+            <div className="animate-float-slow">
+              <BgCoin3D
+                className="h-24 w-24 drop-shadow-[0_20px_42px_rgba(56,189,248,0.5)]"
+                tilt={10}
+                edgeOffset={-9}
+                withRings
+              />
+            </div>
+          </div>
+
           {/* Right Side (Bottom on Mobile): Buy CIP Tokens Widget */}
-          <div id="buy" className="mx-auto w-full max-w-[490px] scroll-mt-24 lg:ml-auto lg:mr-0">
+          <div id="buy" className="mx-auto w-full min-w-0 max-w-[490px] scroll-mt-24 lg:ml-auto lg:mr-3 xl:mr-6">
             <div className="hero-buy-card relative rounded-2xl p-4 sm:p-6">
               {/* Top & Bottom subtle blue edge glow lines */}
               <div

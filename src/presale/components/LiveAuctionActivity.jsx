@@ -87,7 +87,7 @@ export default function LiveAuctionActivity() {
       id="activity"
       aria-labelledby="live-auction-title"
       data-scroll-reveal
-      className="relative overflow-hidden bg-black px-4 py-10 sm:px-6 sm:py-14"
+      className="relative -mt-10 overflow-hidden bg-black px-4 py-10 sm:mt-0 sm:px-6 sm:py-14"
     >
       <div
         className="pointer-events-none absolute -left-24 top-1/2 hidden h-72 w-72 -translate-y-1/2 rounded-full bg-[#2563eb]/20 blur-3xl sm:block"

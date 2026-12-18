@@ -350,11 +350,11 @@ input {
 @keyframes liveDotPulse {
   0%, 100% {
     transform: scale(0.92);
-    box-shadow: 0 0 8px #34d399, 0 0 16px rgba(56, 189, 248, 0.7);
+    box-shadow: 0 0 8px #ef4444, 0 0 18px rgba(239, 68, 68, 0.75);
   }
   50% {
     transform: scale(1.24);
-    box-shadow: 0 0 14px #6ee7b7, 0 0 26px rgba(56, 189, 248, 0.98);
+    box-shadow: 0 0 14px #f87171, 0 0 28px rgba(239, 68, 68, 1);
   }
 }
 

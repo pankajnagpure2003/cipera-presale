@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ArrowRight, BarChart3, Calculator, ChevronDown, Layers3, ShoppingCart, Users } from 'lucide-react'
+import { ArrowRight, BarChart3, Calculator, ChevronDown, Layers3, ShieldCheck, ShoppingCart, Users } from 'lucide-react'
 import { CiperaCoinIcon } from './HeroSection'
 import { UsdcIcon, UsdtIcon } from './PresaleCard'
 
@@ -18,6 +18,204 @@ const TOKEN_OPTIONS = [
 
 // Initial remaining seconds matching 02d 23h 03m 32s countdown display
 const INITIAL_COUNTDOWN_SECONDS = (2 * 86400) + (23 * 3600) + (3 * 60) + 32
+
+function TotalRaisedCoinsIcon({ className = 'h-20 w-24 sm:h-24 sm:w-28' }) {
+  return (
+    <svg viewBox="0 0 140 120" className={`shrink-0 ${className}`} aria-hidden="true">
+      <defs>
+        <radialGradient id="tr-halo-pool" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.45" />
+          <stop offset="65%" stopColor="#1d6ff2" stopOpacity="0.18" />
+          <stop offset="100%" stopColor="#020817" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id="tr-coin-side" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stopColor="#0f3c9c" />
+          <stop offset="45%" stopColor="#2563eb" />
+          <stop offset="75%" stopColor="#60a5fa" />
+          <stop offset="100%" stopColor="#0b2d7a" />
+        </linearGradient>
+        <radialGradient id="tr-coin-top" cx="38%" cy="35%" r="70%">
+          <stop offset="0%" stopColor="#7dd3fc" />
+          <stop offset="45%" stopColor="#2172f3" />
+          <stop offset="100%" stopColor="#1049c2" />
+        </radialGradient>
+        <filter id="tr-coin-glow" x="-25%" y="-25%" width="150%" height="150%">
+          <feGaussianBlur stdDeviation="2.5" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+
+      {/* Glowing neon halo base */}
+      <ellipse cx="72" cy="96" rx="56" ry="18" fill="url(#tr-halo-pool)" />
+      <ellipse
+        cx="72"
+        cy="95"
+        rx="50"
+        ry="15"
+        fill="none"
+        stroke="#38bdf8"
+        strokeWidth="2"
+        opacity="0.75"
+        filter="url(#tr-coin-glow)"
+      />
+      <ellipse cx="72" cy="95" rx="38" ry="10.5" fill="none" stroke="#93c5fd" strokeWidth="1.2" opacity="0.55" />
+
+      {/* Back-right tall stack of 4 coins */}
+      {[72, 60, 48, 36].map((y, idx) => (
+        <g key={y}>
+          <path
+            d={`M 60 ${y} L 60 ${y + 11} A 28 11 0 0 0 116 ${y + 11} L 116 ${y} Z`}
+            fill="url(#tr-coin-side)"
+          />
+          <ellipse
+            cx="88"
+            cy={y}
+            rx="28"
+            ry="11"
+            fill="url(#tr-coin-top)"
+            stroke="#93c5fd"
+            strokeWidth={idx === 3 ? '1.6' : '1.1'}
+          />
+        </g>
+      ))}
+
+      {/* Inner bevel & CIPERA emblem on top of tall stack */}
+      <ellipse cx="88" cy="36" rx="22" ry="8.2" fill="none" stroke="rgba(224,242,254,0.45)" strokeWidth="1" />
+      <g transform="translate(88 36) scale(0.32 0.14) rotate(20) translate(-50 -50)">
+        <path
+          d="M44.5 16.5 H54.5 V26.8 C60.5 28.2 65.5 31.6 69.2 36.2 L51.5 50 L69.2 63.8 C65.5 68.4 60.5 71.8 54.5 73.2 V83.5 H44.5 V73.2 C33.2 70.9 25 61.3 25 50 C25 38.7 33.2 29.1 44.5 26.8 Z"
+          fill="none"
+          stroke="#ffffff"
+          strokeWidth="8"
+          strokeLinejoin="round"
+        />
+      </g>
+
+      {/* Front-left short stack of 2 coins */}
+      {[78, 66].map((y, idx) => (
+        <g key={y}>
+          <path
+            d={`M 26 ${y} L 26 ${y + 11} A 26 10 0 0 0 78 ${y + 11} L 78 ${y} Z`}
+            fill="url(#tr-coin-side)"
+          />
+          <ellipse
+            cx="52"
+            cy={y}
+            rx="26"
+            ry="10"
+            fill="url(#tr-coin-top)"
+            stroke="#93c5fd"
+            strokeWidth={idx === 1 ? '1.6' : '1.1'}
+          />
+        </g>
+      ))}
+
+      {/* Inner bevel & CIPERA emblem on top of short stack */}
+      <ellipse cx="52" cy="66" rx="20" ry="7.4" fill="none" stroke="rgba(224,242,254,0.45)" strokeWidth="1" />
+      <g transform="translate(52 66) scale(0.30 0.13) rotate(20) translate(-50 -50)">
+        <path
+          d="M44.5 16.5 H54.5 V26.8 C60.5 28.2 65.5 31.6 69.2 36.2 L51.5 50 L69.2 63.8 C65.5 68.4 60.5 71.8 54.5 73.2 V83.5 H44.5 V73.2 C33.2 70.9 25 61.3 25 50 C25 38.7 33.2 29.1 44.5 26.8 Z"
+          fill="none"
+          stroke="#ffffff"
+          strokeWidth="8"
+          strokeLinejoin="round"
+        />
+      </g>
+    </svg>
+  )
+}
+
+function ParticipantsGroupIcon({ className = 'h-24 w-28 sm:h-28 sm:w-32' }) {
+  return (
+    <svg viewBox="0 0 150 120" className={`shrink-0 ${className}`} aria-hidden="true">
+      <defs>
+        <radialGradient id="pg-halo-pool" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.45" />
+          <stop offset="65%" stopColor="#1d6ff2" stopOpacity="0.18" />
+          <stop offset="100%" stopColor="#020817" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id="pg-head-front" cx="38%" cy="32%" r="70%">
+          <stop offset="0%" stopColor="#93c5fd" />
+          <stop offset="45%" stopColor="#2563eb" />
+          <stop offset="100%" stopColor="#0f3ca8" />
+        </radialGradient>
+        <radialGradient id="pg-head-side" cx="38%" cy="32%" r="70%">
+          <stop offset="0%" stopColor="#7dd3fc" />
+          <stop offset="50%" stopColor="#1d6ff2" />
+          <stop offset="100%" stopColor="#0c3491" />
+        </radialGradient>
+        <linearGradient id="pg-body-front" x1="20%" y1="0%" x2="80%" y2="100%">
+          <stop offset="0%" stopColor="#60a5fa" />
+          <stop offset="45%" stopColor="#1d6ff2" />
+          <stop offset="100%" stopColor="#0e3ca8" />
+        </linearGradient>
+        <linearGradient id="pg-body-side" x1="20%" y1="0%" x2="80%" y2="100%">
+          <stop offset="0%" stopColor="#38bdf8" />
+          <stop offset="55%" stopColor="#185bd4" />
+          <stop offset="100%" stopColor="#0b2d82" />
+        </linearGradient>
+        <filter id="pg-glow" x="-25%" y="-25%" width="150%" height="150%">
+          <feGaussianBlur stdDeviation="2.4" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+
+      {/* Glowing neon halo base */}
+      <ellipse cx="75" cy="95" rx="60" ry="18" fill="url(#pg-halo-pool)" />
+      <ellipse
+        cx="75"
+        cy="94"
+        rx="54"
+        ry="15"
+        fill="none"
+        stroke="#38bdf8"
+        strokeWidth="2"
+        opacity="0.78"
+        filter="url(#pg-glow)"
+      />
+      <ellipse cx="75" cy="94" rx="40" ry="10.5" fill="none" stroke="#93c5fd" strokeWidth="1.2" opacity="0.5" />
+
+      {/* Left back person */}
+      <g>
+        <circle cx="38" cy="46" r="10.5" fill="url(#pg-head-side)" stroke="#93c5fd" strokeWidth="0.9" />
+        <path
+          d="M 19 81 C 19 67, 27 60, 38 60 C 49 60, 57 67, 57 81 C 57 84, 49 86, 38 86 C 27 86, 19 84, 19 81 Z"
+          fill="url(#pg-body-side)"
+          stroke="#7dd3fc"
+          strokeWidth="0.9"
+        />
+      </g>
+
+      {/* Right back person */}
+      <g>
+        <circle cx="112" cy="46" r="10.5" fill="url(#pg-head-side)" stroke="#93c5fd" strokeWidth="0.9" />
+        <path
+          d="M 93 81 C 93 67, 101 60, 112 60 C 123 60, 131 67, 131 81 C 131 84, 123 86, 112 86 C 101 86, 93 84, 93 81 Z"
+          fill="url(#pg-body-side)"
+          stroke="#7dd3fc"
+          strokeWidth="0.9"
+        />
+      </g>
+
+      {/* Center front focal person */}
+      <g>
+        <circle cx="75" cy="34" r="14" fill="url(#pg-head-front)" stroke="#bae6fd" strokeWidth="1.2" />
+        <path
+          d="M 48 86 C 48 66, 59 54, 75 54 C 91 54, 102 66, 102 86 C 102 90, 90 92, 75 92 C 60 92, 48 90, 48 86 Z"
+          fill="url(#pg-body-front)"
+          stroke="#93c5fd"
+          strokeWidth="1.3"
+        />
+      </g>
+    </svg>
+  )
+}
 
 function splitDuration(totalSeconds) {
   const safe = Math.max(0, totalSeconds)
@@ -133,21 +331,25 @@ export default function PresaleProgress() {
           <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
             {/* Total Raised Card */}
             <div className="stats-card-glass flex flex-col justify-between rounded-2xl p-5">
-              <div>
-                <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-[#cbd5e1]">
-                  <Layers3 size={18} className="text-[#38bdf8]" />
-                  <span>Total Raised</span>
+              <div className="flex items-center justify-between gap-2">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#cbd5e1]">
+                    <Layers3 size={18} className="shrink-0 text-[#38bdf8]" />
+                    <span>Total Raised</span>
+                  </div>
+                  <p className="mt-4 text-3xl font-black tracking-tight text-white sm:text-[2rem]">$0.00</p>
                 </div>
-                <p className="mt-4 text-3xl font-black tracking-tight text-white sm:text-[2rem]">$0.00</p>
+
+                <TotalRaisedCoinsIcon className="h-20 w-24 sm:h-24 sm:w-28" />
               </div>
 
-              <div className="mt-6">
+              <div className="mt-5">
                 <div className="flex items-center justify-between text-xs font-semibold">
                   <span className="text-[#cbd5e1]">Sale Progress</span>
                   <span className="text-white">0%</span>
                 </div>
                 <div
-                  className="mt-2 h-3 overflow-hidden rounded-full bg-[#131d38]"
+                  className="relative mt-2 h-3 overflow-hidden rounded-full border border-[#587fff]/30 bg-[#131d38]"
                   role="progressbar"
                   aria-label="Sale progress"
                   aria-valuemin="0"
@@ -155,7 +357,11 @@ export default function PresaleProgress() {
                   aria-valuenow="0"
                 >
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#1d6ff2] to-[#38bdf8]"
+                    className="live-progress-beam pointer-events-none absolute inset-y-0 left-0 w-2/5 rounded-full shadow-[0_0_12px_rgba(56,189,248,0.85)]"
+                    aria-hidden="true"
+                  />
+                  <div
+                    className="relative z-10 h-full rounded-full bg-gradient-to-r from-[#1d6ff2] to-[#38bdf8]"
                     style={{ width: '0%' }}
                   />
                 </div>
@@ -242,12 +448,15 @@ export default function PresaleProgress() {
                 <span>Total Participants</span>
               </div>
 
-              <div className="mt-6 flex items-end justify-between gap-4">
-                <div>
+              <div className="mt-4 flex items-end justify-between gap-2">
+                <div className="min-w-0">
                   <p className="text-3xl font-black tracking-tight text-white sm:text-4xl">0</p>
-                  <p className="mt-1 text-xs font-medium text-[#94a3b8]">Verified Presale Wallets</p>
+                  <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-[#cbd5e1]">
+                    <ShieldCheck size={14} className="shrink-0 text-[#38bdf8]" />
+                    <span>Verified Presale Wallets</span>
+                  </p>
                 </div>
-                <Users size={64} className="shrink-0 text-[#587fff]/15" aria-hidden="true" />
+                <ParticipantsGroupIcon className="h-20 w-24 sm:h-24 sm:w-28" />
               </div>
             </div>
           </div>

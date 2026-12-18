@@ -154,7 +154,7 @@ export default function PresalePhases() {
                     />
                   )}
 
-                  <div>
+                  <div className="relative pr-12 sm:pr-14">
                     {/* Top Badge Row */}
                     <div className="flex items-center justify-between gap-2">
                       <span
@@ -200,6 +200,10 @@ export default function PresalePhases() {
                           style={{ width: `${phase.soldPercent}%` }}
                         />
                       </div>
+
+                      <CiperaCoinIcon
+                        className="absolute right-0 top-1/2 h-10 w-10 -translate-y-1/2 drop-shadow-[0_8px_18px_rgba(88,127,255,0.45)] sm:h-12 sm:w-12"
+                      />
                     </div>
                   </div>
 
