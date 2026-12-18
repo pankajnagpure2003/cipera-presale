@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Wallet, ArrowDownUp, ShieldCheck, Clock3, Network, Coins } from 'lucide-react'
 import { CiperaCoinIcon } from './HeroSection'
 
-function UsdtIcon({ className = 'h-7 w-7 sm:h-8 sm:w-8' }) {
+export function UsdtIcon({ className = 'h-7 w-7 sm:h-8 sm:w-8' }) {
   return (
     <svg viewBox="0 0 32 32" className={`shrink-0 ${className}`} aria-hidden="true">
       <circle cx="16" cy="16" r="16" fill="#26A17B" />
@@ -14,7 +14,7 @@ function UsdtIcon({ className = 'h-7 w-7 sm:h-8 sm:w-8' }) {
   )
 }
 
-function UsdcIcon({ className = 'h-7 w-7 sm:h-8 sm:w-8' }) {
+export function UsdcIcon({ className = 'h-7 w-7 sm:h-8 sm:w-8' }) {
   return (
     <svg viewBox="0 0 32 32" className={`shrink-0 ${className}`} aria-hidden="true">
       <circle cx="16" cy="16" r="16" fill="#2775CA" />
