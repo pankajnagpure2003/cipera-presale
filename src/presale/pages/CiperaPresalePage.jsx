@@ -111,7 +111,7 @@ function CiperaPresalePage() {
           </div>
         </div>
         <div className="px-3 pt-2.5 sm:px-6 sm:pt-3">
-          <div className="mx-auto flex max-w-[1400px] items-center justify-between rounded-2xl border border-[#587fff]/20 bg-[#060913]/10 px-2 py-2 shadow-[0_12px_32px_rgba(0,0,0,0.18)] backdrop-blur-xl sm:px-5 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+          <div className="mx-auto flex max-w-[1400px] items-center justify-between rounded-2xl border border-[#587fff]/20 bg-[#060913]/10 px-2 py-1 shadow-[0_12px_32px_rgba(0,0,0,0.18)] backdrop-blur-xl sm:px-5 lg:grid lg:grid-cols-[1fr_auto_1fr]">
             <Link to="/#home" className="-ml-1 flex items-center rounded-xl px-1 py-0.5 sm:ml-0">
               <img src="/cipera-logo.webp" alt="CIPERA" className="h-12 w-auto max-w-[180px] object-contain sm:h-12 sm:max-w-[200px] lg:h-14 lg:max-w-[220px]" />
             </Link>
